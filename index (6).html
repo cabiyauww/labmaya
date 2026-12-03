@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>BioLab - Lab Maya Biodiesel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#315d45;--deep:#244a36;--yellow:#efcf67;--paper:#fffdf7;--ink:#26382d}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6}
+button,a{font:inherit} a{color:inherit;text-decoration:none} button{cursor:pointer} .hidden{display:none!important}
+.top-strip{height:30px;background:var(--forest);color:#f8f2d9;text-align:center;font-size:9px;letter-spacing:2px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px}
+.site-header{height:78px;padding:0 max(calc((100% - 1180px)/2),5%);display:flex;align-items:center;justify-content:space-between;background:rgba(255,253,247,.94);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(49,93,69,.08)}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Nunito';font-size:22px;font-weight:900;color:var(--forest)} .brand small{display:block;font:800 7px 'DM Sans';letter-spacing:1.8px;color:#9b9d83;margin-top:6px}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--forest);color:var(--yellow);display:grid;place-items:center;font-size:24px}
+.site-header nav{display:flex;gap:23px} .nav-link{font-size:11px;font-weight:700;color:#687569} .nav-link.active{color:var(--forest)}
+.header-cta{background:var(--yellow);color:var(--deep);font-size:11px;font-weight:800;padding:11px 16px;border-radius:999px;border:0}
+.menu-toggle{display:none;border:0;background:none;font-size:24px;color:var(--forest)}
+.section-wrap{width:min(1120px,90%);margin:auto} .section-pad{padding:90px 0}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#8a9b79;font-weight:800}
+.hero{min-height:600px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;position:relative}
+.hero h1{font:900 clamp(45px,6vw,72px)/1.02 'Nunito';color:var(--forest);margin:18px 0} .hero h1 em{font-style:normal;color:#d2a932;background:linear-gradient(transparent 62%,#efcf6755 62%)}
+.hero-lead{color:#758174;max-width:460px;line-height:1.9} .btn{border:0;border-radius:999px;padding:14px 21px;font-size:11px;font-weight:800;display:inline-flex;gap:10px;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s} .btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(49,93,69,.18)} .btn-primary{background:var(--forest);color:#fff} .btn-outline{background:transparent;border:1px solid #cdd7c3;color:var(--forest)} .btn-wide{width:100%} .btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-stats{display:flex;gap:26px;margin-top:30px} .hero-stats b{display:block;font:900 28px 'Nunito';color:var(--forest);line-height:1} .hero-stats span{font-size:9px;letter-spacing:1.4px;color:#9a9f8b;font-weight:800}
+.hero-art{height:460px;position:relative;border-radius:48% 48% 34% 34%;background:radial-gradient(circle at 50% 38%,#fbf1cf,#f3eedf 60%,#e6eed8);overflow:hidden;box-shadow:inset 0 0 0 1px #e9e8d6}
+.hero-art .orb{position:absolute;border-radius:50%;filter:blur(2px);animation:floatY 6s ease-in-out infinite}.o1{width:120px;height:120px;background:#efcf6755;left:-30px;top:60px}.o2{width:90px;height:90px;background:#88aa7655;right:-20px;bottom:90px;animation-delay:-3s!important}
+.float-chip{position:absolute;background:#fff;border-radius:999px;padding:8px 13px;font-size:10px;font-weight:800;color:var(--forest);box-shadow:0 8px 22px rgba(43,73,52,.12);animation:floatY 5s ease-in-out infinite}
+.hero-bubble{position:absolute;bottom:-20px;border-radius:50%;background:#fff9;border:1px solid #fff;animation:rise 7s linear infinite}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px} .section-heading h2{font:900 42px/1.05 'Nunito';color:var(--forest);margin:10px 0 0} .section-heading h2 em{font-style:normal;color:#d2a932} .section-heading p{max-width:340px;color:#859080;font-size:12px;line-height:1.8}
+.tab-row{display:flex;gap:9px;margin-bottom:20px} .chip{border:1px solid #e3e7d9;background:#fff;border-radius:999px;padding:10px 17px;font-size:10px;font-weight:800;color:#81907d} .chip.active{background:var(--forest);color:#fff}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px} .catalog-card{border:1px solid #e9eadf;border-radius:18px;background:#fff;padding:18px;text-align:left;min-height:180px;position:relative;transition:.25s} .catalog-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(43,73,52,.1)} .catalog-emoji{width:56px;height:56px;border-radius:16px;background:#f1f4e9;display:grid;place-items:center;font-size:28px;margin-bottom:12px} .catalog-card small{font-size:8px;letter-spacing:1.3px;color:#a1a58f;font-weight:800} .catalog-card b{display:block;color:var(--forest);font:800 15px 'Nunito';margin:4px 0} .catalog-card p{font-size:10px;color:#899184;margin:0;line-height:1.6}
+.safety-section{background:#f3f0e5} .safety-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.character-card,.ppe-panel{background:#fffdf8;border:1px solid #e9e8dc;border-radius:22px;overflow:hidden} .character-top{display:flex;justify-content:space-between;padding:16px 20px;font-size:8px;letter-spacing:1.4px;font-weight:900;color:#88927f}
+.avatar-stage{height:440px;background:radial-gradient(circle at 50% 43%,#f8edc8 0,#f5f0df 38%,#e9efdf 100%);position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden}
+
+/* AVATAR BLOCKY - FULL BODY */
+.avatar-3d{position:relative;width:170px;height:332px;z-index:2;animation:floatY 4s ease-in-out infinite}
+.avatar-3d div{border-radius:6px}
+.block-head{position:absolute;top:10px;left:45px;width:80px;height:78px;background:#f2c69b;border:3px solid #2b2b2b;z-index:5}
+.block-hair{position:absolute;top:4px;left:41px;width:88px;height:30px;background:#4a3325;border:3px solid #2b2b2b;border-radius:8px 8px 2px 2px!important;z-index:6}
+.avatar-3d .eye{position:absolute;top:38px;width:10px;height:13px;background:#222;border-radius:50%;display:block}.eye-l{left:17px}.eye-r{left:49px}
+.avatar-3d .eye::after{content:'';position:absolute;top:2px;left:2px;width:3px;height:3px;background:#fff;border-radius:50%}
+.avatar-3d .blush{position:absolute;top:53px;width:12px;height:6px;background:#e89a8a;border-radius:50%;opacity:.7;display:block}.blush-l{left:5px}.blush-r{left:57px}
+.avatar-3d .smile{position:absolute;top:56px;left:28px;width:18px;height:9px;border-bottom:3px solid #7a4a35;border-radius:0 0 20px 20px;display:block}
+.block-neck{position:absolute;top:86px;left:70px;width:30px;height:14px;background:#e8b88a;border:3px solid #2b2b2b;border-top:0;z-index:3}
+.block-torso{position:absolute;top:96px;left:32px;width:106px;height:112px;background:#fff;border:3px solid #2b2b2b;z-index:4}
+.block-shirt{position:absolute;top:96px;left:58px;width:54px;height:112px;background:#efcf67;border-left:3px solid #2b2b2b;border-right:3px solid #2b2b2b;z-index:4;border-radius:0!important}
+.block-arm{position:absolute;top:100px;width:26px;height:102px;background:#f2c69b;border:3px solid #2b2b2b;z-index:3} .arm-l{left:6px} .arm-r{right:6px}
+.block-hand{position:absolute;top:198px;width:26px;height:24px;background:#e8b88a;border:3px solid #2b2b2b;z-index:4} .hand-l{left:6px} .hand-r{right:6px}
+.block-leg{position:absolute;top:206px;width:50px;height:96px;background:#315d45;border:3px solid #2b2b2b;z-index:2} .leg-l{left:34px} .leg-r{right:34px}
+.block-shoe{position:absolute;top:298px;width:56px;height:30px;background:#f2c69b;border:3px solid #2b2b2b;z-index:3;transition:background .3s} .shoe-l{left:30px} .shoe-r{right:30px}
+.has-shoes .block-shoe{background:#2f3b34;border-bottom:7px solid #efcf67}
+.ppe-goggles{position:absolute;z-index:9;top:34px;left:44px;width:82px;height:24px;display:none;gap:4px;background:#2b2b2b;padding:3px;border-radius:8px} .ppe-goggles i{flex:1;background:#a9d1d7;border-radius:5px;display:block;box-shadow:inset 3px 3px 0 #fff8}
+.ppe-gloves{display:none;position:absolute;z-index:11;top:196px;left:6px;width:158px;height:28px}
+.ppe-gloves i{position:absolute;top:0;width:26px;height:28px;background:#8fc48a;border:3px solid #222;display:block;border-radius:6px}
+.ppe-gloves i:first-child{left:0}
+.ppe-gloves i:last-child{right:0}
+.ppe-coat{display:none;position:absolute;z-index:8;top:96px;left:32px;width:106px;height:116px;background:#fff;border:3px solid #2b2b2b}
+.ppe-coat::before,.ppe-coat::after{content:'';position:absolute;top:2px;width:26px;height:84px;background:#fff;border:3px solid #2b2b2b;border-radius:6px} .ppe-coat::before{left:-29px}.ppe-coat::after{right:-29px}
+.ppe-coat i{position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #2b2b2b;display:block} .ppe-coat b{position:absolute;left:30px;top:30px;width:12px;height:12px;border-radius:50%;background:#315d45;box-shadow:30px 0 #315d45}
+.ppe-vent{display:none;position:absolute;z-index:0;inset:-6px -22px -4px;border:3px dashed #7fae8c;border-radius:16px;background:linear-gradient(180deg,#cfe8d955,#cfe8d91a)}
+.ppe-vent::after{content:'LEMARI ASAM';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#7fae8c;color:#fff;font-size:7px;font-weight:800;letter-spacing:1.4px;padding:2px 8px;border-radius:0 0 8px 8px}
+.avatar-speech{position:absolute;right:14px;top:24px;background:#fff;border-radius:12px 12px 12px 3px;padding:8px 11px;font-size:9px;color:var(--forest);box-shadow:0 4px 14px #425b3715;z-index:12;max-width:130px}
+.avatar-shadow{position:absolute;width:170px;height:22px;background:#8a9c7830;border-radius:50%;bottom:38px;filter:blur(6px)}
+.character-foot{padding:13px 20px;color:#8b9683;font-size:9px}
+.ppe-panel{padding:22px} .ppe-panel-head{display:flex;justify-content:space-between;align-items:center} .ppe-panel-head h3{font:900 20px 'Nunito';color:var(--forest);margin:0} .ppe-panel-head p{font-size:10px;color:#8c9686;margin:2px 0}
+.ppe-count{background:#f5f0dd;color:#a9852b;padding:7px 10px;border-radius:10px;font-size:11px;font-weight:900}
+.ppe-items{display:grid;gap:8px;margin-top:14px} .ppe-item{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid #ecece3;border-radius:12px;padding:10px 12px} .ppe-item.equipped{border-color:#9fbc8c;background:#f4f8ef} .ppe-emoji{width:38px;height:38px;border-radius:11px;background:#f2f4eb;display:grid;place-items:center;font-size:20px} .ppe-item b{display:block;font-size:11px;color:var(--forest)} .ppe-item small{font-size:9px;color:#939b8b} .equip-state{margin-left:auto;font-size:18px}
+.safety-warning{margin:14px 0;background:#fff6dc;border:1px solid #f0e3b7;border-radius:12px;padding:12px} .safety-warning b{font-size:10px;color:#98782d} .safety-warning p{font-size:9px;color:#8d805f;line-height:1.6}
+.progress-track{height:7px;background:#e9eddf;border-radius:20px;overflow:hidden} .progress-track>div{height:100%;width:0;background:linear-gradient(90deg,#88aa76,#d9bd53);transition:width .5s}
+.sim-lock{border:1px dashed #d7d9c9;background:#f8f7ef;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:16px} .sim-lock>div{flex:1} .sim-lock b{font:800 13px 'Nunito';color:var(--forest)}
+.sim-workspace{display:grid;grid-template-columns:1.5fr .8fr;gap:16px} .sim-workspace.is-locked{opacity:.55;filter:grayscale(.4);pointer-events:none} .sim-main,.sim-side{border:1px solid #e7e9dd;border-radius:19px;overflow:hidden;background:#fff} .sim-toolbar{display:flex;justify-content:space-between;padding:13px 18px;font-size:8px;letter-spacing:1.2px;font-weight:900;color:#84917e}
+.sim-scene{height:340px;background:radial-gradient(ellipse at 50% 46%,#f8f0d8,#eaf0e3 75%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scene-beaker{position:relative;z-index:2;width:135px;height:185px;border:5px solid #fff;border-top:0;border-radius:4px 4px 25px 25px;background:#ffffff39} .scene-liquid{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(90deg,#c4d59b,#e8d17b,#b4c98b);border-radius:0 0 20px 20px;transition:height .7s} .scene-label{position:absolute;left:14px;bottom:12px;background:#fff;border-radius:999px;padding:6px 10px;font-size:8px;font-weight:800} .scene-tag{position:absolute;right:14px;top:12px;background:#315d45;color:#fff;border-radius:999px;padding:6px 10px;font-size:8px;font-weight:800}
+.sim-bottom{display:flex;justify-content:space-between;align-items:center;padding:16px 18px} .sim-bottom small{display:block;font-size:8px;letter-spacing:1.4px;color:#8a9b79;font-weight:800} .sim-bottom b{font-family:'Nunito';color:var(--forest)} .sim-controls{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px}
+.sim-side{padding:18px} .side-title{display:flex;justify-content:space-between;font-size:9px;color:#8a9b79;font-weight:800} .stage-list{margin-top:14px;display:grid;gap:8px} .stage-item{display:flex;gap:10px;align-items:center;border:1px solid #eee;padding:10px;border-radius:12px} .stage-item.current{border-color:#9fbc8c;background:#f4f8ef} .stage-item.locked{opacity:.5} .stage-item span{width:28px;height:28px;border-radius:50%;background:#f1f4e9;display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0} .stage-item b{display:block;font-size:11px;color:var(--forest);line-height:1.3} .stage-item small{font-size:9px;color:#8c9686;line-height:1.4;display:block}
+.stage-detail{background:#f6f3e9;padding:12px;border-radius:12px;margin-top:12px;font-size:11px;line-height:1.65;color:#5d6a5c} .stage-detail b{color:var(--forest)}
+.test-section{background:#f3f0e5} .test-progress-card{background:#fff;border:1px solid #e9e8dc;border-radius:16px;padding:16px;margin-bottom:14px} .dual-progress{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.test-workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:16px} .test-visual-card,.test-action-card{background:#fff;border:1px solid #e9e8dc;border-radius:18px;padding:18px}
+
+/* GELAS & CORONG INTERAKTIF */
+.pour-scene{height:310px;position:relative;background:linear-gradient(#f8f1dc,#eef2e4);border-radius:14px;margin-top:12px;overflow:hidden}
+.pour-scene::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;background:#d9cfae;border-top:4px solid #c7bb92}
+.pour-beaker{position:absolute;left:50%;margin-left:-68px;bottom:60px;width:136px;height:150px;border:4px solid #fff;border-top:0;border-radius:0 0 22px 22px;background:#ffffff55;z-index:2;cursor:pointer;box-shadow:inset -8px 0 0 #fff6;overflow:hidden;transition:transform .2s} .pour-beaker:hover{transform:scale(1.03)}
+.pour-beaker::before{content:'';position:absolute;left:0;right:0;top:0;height:100%;background:repeating-linear-gradient(transparent 0 28px,#ffffffaa 28px 30px);opacity:.45;z-index:3;pointer-events:none;width:14px;left:8px}
+.pour-liquid{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(90deg,#c5d39b,#e5cc75,#c5d39b);transition:height .7s,background .7s;overflow:hidden}
+.pour-liquid.rxn{background:linear-gradient(90deg,#d9b25a,#e8c566,#d9b25a)} .pour-liquid.milk{background:linear-gradient(90deg,#efe8c8,#f6f0d4,#efe8c8)} .pour-liquid.clear{background:linear-gradient(90deg,#e6c65a,#f2d874,#e6c65a)} .pour-liquid.emulsion{background:#f4efe0!important}
+.layer-gly{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(90deg,#7a4b2a,#92603a,#7a4b2a);transition:height .8s;border-top:2px solid #5a3519}
+.stir .pour-liquid{animation:swirl .5s ease-in-out 5} .stir-fast .pour-liquid{animation:swirl .18s ease-in-out 14}
+.bubbles{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;z-index:4} .bubbles.on{opacity:1} .bubbles i{position:absolute;bottom:4px;width:8px;height:8px;border-radius:50%;background:#fffc;border:1px solid #fff;animation:rise 2.2s linear infinite}
+.hotplate{position:absolute;left:50%;margin-left:-86px;bottom:46px;width:172px;height:14px;background:#5d6a5c;border-radius:6px 6px 0 0;z-index:1;transition:.4s} .hotplate.hot{background:#c75b2a;box-shadow:0 0 22px 4px #ff8a3c99}
+.pour-funnel{position:absolute;left:50%;margin-left:-45px;top:2px;width:90px;height:130px;z-index:5;transition:transform .3s;transform-origin:50% 100%}
+.funnel-bowl{position:absolute;top:0;left:0;right:0;height:72px;background:#ffffffaa;border:3px solid #b9cdbf;border-radius:0 0 46px 46px/0 0 66px 66px;overflow:hidden} .funnel-liquid{position:absolute;bottom:0;left:0;right:0;height:0;background:#e9c85d;transition:height .5s}
+.funnel-neck{position:absolute;top:66px;left:38px;width:14px;height:62px;background:#ffffffcc;border:3px solid #b9cdbf;border-top:0} .funnel-tap{position:absolute;top:92px;left:30px;width:30px;height:6px;background:#315d45;border-radius:3px;transition:transform .3s} .pouring .funnel-tap{transform:rotate(90deg)}
+.stream{position:absolute;left:50%;margin-left:-2px;top:128px;width:5px;height:0;background:#e9c85d;border-radius:3px;z-index:1;transition:height .35s}
+.thermo{position:absolute;right:7%;bottom:46px;width:16px;height:130px;border:3px solid #fff;border-radius:8px 8px 0 0;background:#ffffff77;z-index:2} .thermo-fill{position:absolute;left:0;right:0;bottom:0;height:23%;background:#e0584a;transition:height .5s} .thermo span{position:absolute;left:50%;transform:translateX(-50%);top:-22px;font-size:10px;font-weight:900;color:#c0463a;white-space:nowrap}
+.pour-caption{position:absolute;top:10px;left:12px;font-size:8px;letter-spacing:1.4px;font-weight:900;color:#7a826f;z-index:6;background:#fffc;padding:4px 9px;border-radius:999px;max-width:55%}
+.temp-box{flex:1;min-width:150px;font-size:10px;font-weight:800;color:#7a826f} .temp-box input{width:100%;accent-color:#315d45}
+.temp-msg{font-size:10px;margin-top:8px;color:#5d6a5c;background:#f6f3e9;border-radius:10px;padding:8px 10px;line-height:1.5}
+.observation{display:flex;gap:8px;background:#f6f3e9;padding:12px;border-radius:12px;margin-top:12px;font-size:11px;line-height:1.6;color:#6d7667}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .benefit-card{border-radius:20px;padding:22px;min-height:220px} .benefit-green{background:#315d45;color:#fff} .benefit-yellow{background:#efcf67} .benefit-cream{background:#f4efe2}
+.quiz-section{background:#315d45;color:#fff} .quiz-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center} .quiz-copy h2{color:#fff;font:900 42px 'Nunito'} .quiz-card{background:#fffdf7;color:var(--ink);border-radius:22px;padding:22px} .quiz-options{display:grid;gap:8px} .quiz-option{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid #e6e8dc;padding:12px;border-radius:12px;font-size:12px} .quiz-option.correct{border-color:#5c8c51;background:#eef5e9} .quiz-option.wrong{border-color:#c96a5a;background:#fdf0ec} .quiz-option span{width:26px;height:26px;border-radius:50%;background:#f1f4e9;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0}
+.site-footer{background:#244a36;color:#d9e2d4;padding:26px 0 14px} .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px} .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #ffffff22;margin-top:16px;padding-top:12px;font-size:9px;color:#8ba695}
+.modal-backdrop{position:fixed;inset:0;background:rgba(36,74,54,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px} .modal-backdrop.open{display:flex} .item-modal{background:#fffdf7;border-radius:22px;max-width:620px;width:100%;padding:22px;position:relative;display:grid;grid-template-columns:110px 1fr;gap:16px} .modal-close{position:absolute;right:12px;top:10px;border:0;background:#f1f4e9;width:32px;height:32px;border-radius:50%;font-size:20px} .modal-visual{height:110px;border-radius:18px;background:#f1f4e9;display:grid;place-items:center;font-size:52px} .modal-content h3{font:900 22px 'Nunito';color:var(--forest);margin:6px 0 8px} .modal-note{margin-top:12px;background:#fff6dc;border:1px solid #f0e3b7;padding:11px;border-radius:12px;font-size:11px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#244a36;color:#fff;padding:12px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:60} .toast.show{opacity:1;transform:translate(-50%,0)}
+/* MUSIK */
+.music-box{position:fixed;right:16px;bottom:16px;z-index:55;display:flex;align-items:center;gap:8px;background:#244a36;color:#fff;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 8px 22px rgba(36,74,54,.3)}
+.music-box button{width:38px;height:38px;border-radius:50%;border:0;background:var(--yellow);font-size:18px}
+.music-box input{width:70px;accent-color:#efcf67}
+.music-box span{font-size:10px;font-weight:800}
+/* PENGERTIAN BIODIESEL */
+.def-layout{display:grid;gap:16px}
+.def-card{background:#fff;border:1px solid #e9eadf;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.def-emoji{font-size:34px}
+.def-card h3{font:900 24px 'Nunito';color:var(--forest);margin:6px 0 8px}
+.def-card p{font-size:13px;line-height:1.85;color:#6d7667;margin:0}
+.def-card p b{color:var(--forest)}
+.def-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#f6f3e9;border-radius:18px;padding:18px}
+.eq-box{background:#fff;border:1px solid #e6e8dc;border-radius:14px;padding:10px 12px;text-align:center;min-width:104px}
+.eq-box span{display:block;font-size:24px}
+.eq-box b{display:block;font:800 11px 'Nunito';color:var(--forest)}
+.eq-box small{font-size:9px;color:#8c9686}
+.eq-box.out{background:#f4f8ef;border-color:#9fbc8c}
+.eq-op{font:900 18px 'Nunito';color:#d2a932}
+.eq-cat{font-size:9px;font-weight:800;color:#8a9b79;text-align:center;line-height:1.3}
+.def-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.def-point{border-radius:18px;padding:18px}
+.def-point:nth-child(1){background:#315d45;color:#fff}
+.def-point:nth-child(2){background:#efcf67}
+.def-point:nth-child(3){background:#f4efe2}
+.def-point small{font-size:8px;letter-spacing:1.4px;font-weight:800;opacity:.8}
+.def-point h4{font:900 17px 'Nunito';margin:4px 0 6px}
+.def-point p{font-size:11px;line-height:1.65;margin:0}
+@media(max-width:900px){.def-card,.def-points{grid-template-columns:1fr}}
+/* HERO ILUSTRASI */
+.hero-svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-title{position:absolute;top:22px;left:0;right:0;text-align:center;z-index:2}
+.hero-title p{font:900 18px/1.1 'Nunito';color:var(--forest);margin:0;letter-spacing:.5px}
+.hero-title span{font-size:10.5px;color:#7a826f}
+.float-chip{display:flex;align-items:center;gap:6px;z-index:3}
+.chip-ico{width:15px;height:15px;flex:none}
+.c1{left:5%;top:25%}.c2{right:5%;top:25%;left:auto;bottom:auto}.c3{right:5%;top:40%;left:auto;bottom:auto}.c4{left:4%;top:40%;right:auto;bottom:auto}
+@media(max-width:520px){.c3,.c4{display:none}}
+/* PEMBATAS & WARNA TIAP BAGIAN */
+.sec{position:relative;background:var(--bg,var(--paper))}
+.sec:not(.sec-home)::before{content:'';position:absolute;left:0;right:0;top:-39px;height:40px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C140 2 280 2 420 20S700 40 860 22 1100 4 1200 20V40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C140 2 280 2 420 20S700 40 860 22 1100 4 1200 20V40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.sec:nth-of-type(even):not(.sec-home)::before{transform:scaleX(-1)}
+.sec .section-heading h2 em,.sec .section-heading .eyebrow{color:var(--acc,#d2a932)}
+.sec-home{--bg:#fffdf7;background:linear-gradient(180deg,#fffdf7,#f8f0d6)}
+.sec-pengertian{--bg:#e4f0dc;--acc:#3f8a55}
+.sec-alat{--bg:#fff0c9;--acc:#c98a14}
+.sec-k3{--bg:#d7ebe6;--acc:#1f8a8a;background:radial-gradient(#b3d6cd 1.4px,transparent 1.5px) 0 0/22px 22px,var(--bg)}
+.sec-simulasi{--bg:#fde9d9;--acc:#d9703a}
+.sec-uji{--bg:#e1ecf6;--acc:#3a7bb0;background:repeating-linear-gradient(90deg,#d0e0ee 0 1px,transparent 1px 30px),var(--bg)}
+.sec-manfaat{--bg:#eef3cf;--acc:#7c9a1f}
+.sec-kuis{--bg:#315d45}
+.sec-kuis{background:var(--bg)}
+/* HALAMAN PER TAHAP */
+.pager{background:#fffdf7;padding:26px 0 30px;border-top:1px solid rgba(49,93,69,.12);position:relative;z-index:2}
+.pager-in{width:min(1120px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pager .btn{padding:15px 26px;font-size:12px}
+.pager .hide{visibility:hidden}
+.pager-dots{display:flex;gap:8px;align-items:center}
+.pager-dots i{width:9px;height:9px;border-radius:50%;background:#d9dfcd;display:block;transition:.3s}
+.pager-dots i.on{width:28px;border-radius:9px;background:var(--forest)}
+.pager-dots i.done{background:#9fbc8c}
+.sec.first-vis::before{display:none}
+.pg-in{animation:pgIn .5s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.pager-in{justify-content:center}.pager-dots{order:-1;width:100%;justify-content:center}.pager .btn{flex:1;padding:14px 12px}}
+/* musik di header */
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-right .music-box{position:static;box-shadow:none;padding:4px 12px 4px 4px;background:#244a36}
+.hdr-right .music-box button{width:32px;height:32px;font-size:15px}
+@media(max-width:900px){.hdr-right .music-box span,.hdr-right .music-box input{display:none}.hdr-right .music-box{padding:4px}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+@keyframes swirl{0%,100%{transform:skewX(0) translateY(0)}25%{transform:skewX(6deg) translateY(-3px)}75%{transform:skewX(-6deg) translateY(-3px)}}
+@media(max-width:900px){.site-header nav{display:none}.site-header nav.open{display:flex;position:absolute;top:78px;left:0;right:0;background:#fffdf7;flex-direction:column;padding:18px;gap:14px}.menu-toggle{display:block}.hero{grid-template-columns:1fr}.section-heading{flex-direction:column;align-items:flex-start}.catalog-grid{grid-template-columns:repeat(2,1fr)}.safety-layout,.sim-workspace,.test-workspace,.quiz-layout,.benefit-grid{grid-template-columns:1fr}.item-modal{grid-template-columns:1fr}}
+@media(max-width:520px){.catalog-grid{grid-template-columns:1fr}.header-cta{display:none}.music-box span{display:none}}
+@media(prefers-color-scheme:dark){:root{color-scheme:light}}
+
+/* LOGIN */
+.login-page{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 18% 14%,#f8edc8,transparent 45%),radial-gradient(circle at 86% 86%,#dcebd1,transparent 45%),var(--paper)}
+.authed .login-page{display:none}
+html:not(.authed) body{overflow:hidden}
+.login-card{width:min(400px,100%);background:#fff;border:1px solid #e9e8dc;border-radius:26px;padding:30px 28px;box-shadow:0 24px 60px rgba(43,73,52,.14);text-align:center}
+.login-card .brand{justify-content:center;margin-bottom:18px}
+.login-card h1{font:900 26px 'Nunito';color:var(--forest);margin:0 0 6px}
+.login-card p{font-size:12px;color:#859080;margin:0 0 18px}
+.login-card label{display:block;text-align:left;font-size:10px;font-weight:800;letter-spacing:1px;color:#8a9b79;margin-bottom:12px}
+.login-card input{display:block;width:100%;margin-top:5px;padding:13px 14px;border:1px solid #dfe4d3;border-radius:12px;font:600 14px 'DM Sans';background:#fffdf7;color:var(--ink);outline:none}
+.login-card input:focus{border-color:var(--forest);box-shadow:0 0 0 3px #315d4520}
+.login-error{background:#fdf0ec;border:1px solid #f0c9bf;color:#b4503f;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700;margin-bottom:12px}
+.login-mini{font-size:10px;color:#9a9f8b;margin-top:14px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.greet{font-size:11px;font-weight:800;color:var(--forest)}
+.logout-btn{background:#fff;color:var(--forest);font-size:11px;font-weight:800;padding:10px 14px;border-radius:999px;border:1px solid #cdd7c3}
+@media(max-width:900px){.greet{display:none}}
+/* UJI LAB INTERAKTIF */
+.lab-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.lab-step{border:1px solid #d5e2ee;background:#fff;border-radius:12px;padding:9px 6px;font-size:10px;font-weight:800;color:#6c8aa5;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;line-height:1.3}
+.lab-step span{font-size:18px;line-height:1}
+.lab-step.active{border-color:#3a7bb0;background:#eaf3fb;color:#27608f}
+.lab-step.done{background:#eef5e9;border-color:#9fbc8c;color:#3f6b3a}
+.lab-step.locked{opacity:.5;cursor:not-allowed}
+.ppe-item:disabled{cursor:default}
+.lab-steplist{display:grid;gap:6px;font-size:11px;color:#6d7667}
+.lab-steplist div{background:#f6f3e9;border-radius:10px;padding:8px 10px}
+.lab-steplist .ok{background:#eef5e9;color:#3f6b3a}
+.wash-rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.wash-rounds div{border:1px dashed #cdd7c3;border-radius:12px;padding:10px;text-align:center;background:#fff}
+.wash-rounds b{display:block;font:900 20px 'Nunito';color:#9aa58f}
+.wash-rounds small{font-size:9px;color:#8c9686}
+.wash-rounds .done{border:1px solid #9fbc8c;background:#f4f8ef}
+.wash-rounds .done b{color:var(--forest)}
+@media(max-width:700px){.lab-steps{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script>try{if(sessionStorage.getItem("labUser"))document.documentElement.classList.add("authed")}catch(e){}</script>
+</head>
+<body>
+<div class="login-page" id="loginPage"><div class="login-card">
+<a class="brand" href="#home"><span class="brand-mark">B</span><span>bio<span style="color:#d5a92e">lab</span><small>VIRTUAL LABORATORY</small></span></a>
+<h1>Masuk ke Lab</h1><p>Selamat datang di laboratorium virtual biodiesel</p>
+<label>👤 USERNAME<input id="username" autocomplete="username" placeholder="Nama kamu"></label>
+<label>🔒 PASSWORD<input id="password" type="password" autocomplete="current-password" placeholder="Password bebas"></label>
+<div class="login-error hidden" id="loginError"></div>
+<button class="btn btn-primary btn-wide" id="loginBtn">Masuk ke Lab 🚀</button>
+<div class="login-mini">✳ Masukkan username dan password bebas untuk masuk.</div>
+</div></div>
+<div class="top-strip">✦ VIRTUAL SCIENCE EXPERIENCE • BELAJAR SAMBIL BEREKSPERIMEN ✦</div>
+<header class="site-header">
+<a class="brand" href="#home"><span class="brand-mark">B</span><span>bio<span style="color:#d5a92e">lab</span><small>VIRTUAL LABORATORY</small></span></a>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav id="mainNav"><a class="nav-link active" href="#home" data-pg="0">Beranda</a><a class="nav-link" href="#pengertian" data-pg="1">Kenali Biodiesel</a><a class="nav-link" href="#k3" data-pg="2">Persiapan APD</a><a class="nav-link" href="#simulasi" data-pg="3">Simulasi</a><a class="nav-link" href="#uji" data-pg="4">Uji Lab</a><a class="nav-link" href="#manfaat" data-pg="5">Manfaat &amp; Kuis</a></nav>
+<div class="hdr-right"><span class="greet" id="navGreeting"></span><div class="music-box"><button id="musicBtn" aria-label="Putar musik">🎵</button><span id="musicLabel">Musik</span><input type="range" id="musicVol" min="0" max="100" value="40" aria-label="Volume musik"></div><a class="header-cta" href="#k3">Mulai Lab ↗</a><button class="logout-btn" id="logoutBtn">Keluar</button></div>
+</header>
+<main>
+<section class="sec sec-home" id="home"><div class="hero section-wrap">
+<div><div class="eyebrow">YOUR LITTLE VIRTUAL LAB</div><h1>Explore Experiment<br><em>Discover</em></h1><p class="hero-lead">Selamat datang di lab biodiesel virtual! Kenali alat, pakai APD blocky, dan ikuti 7 tahap pembuatan biodiesel skala laboratorium lewat simulasi interaktif.</p><div style="display:flex;gap:14px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-primary" href="#pengertian">Mulai belajar →</a><a class="btn btn-outline" href="#k3">Langsung ke Persiapan APD ↗</a></div>
+<div class="hero-stats"><div><b>7</b><span>TAHAP</span></div><div><b>16</b><span>ALAT &amp; BAHAN</span></div><div><b>5</b><span>SOAL KUIS</span></div></div>
+<p style="font-size:11px;color:#9a9f8b;margin-top:18px">✳ Interaktif &nbsp; ✳ Edukatif &nbsp; ✳ Virtual &amp; aman</p></div>
+<div class="hero-art"><div class="orb o1"></div><div class="orb o2"></div><div id="heroBubbles"></div>
+<div class="hero-title"><p>7 TAHAP BIODIESEL</p><span>Persiapan sampai Pengeringan Vakum</span></div>
+<svg class="hero-svg" overflow="hidden" viewBox="0 0 500 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi corong pisah, gelas beaker, labu Erlenmeyer, dan kacamata pelindung">
+<defs>
+<linearGradient id="hGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".65"/></linearGradient>
+<linearGradient id="hOil" x1="0" x2="1"><stop offset="0" stop-color="#e3b940"/><stop offset=".5" stop-color="#f7de80"/><stop offset="1" stop-color="#e0b445"/></linearGradient>
+<linearGradient id="hGly" x1="0" x2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset=".5" stop-color="#9a6439"/><stop offset="1" stop-color="#7a4b2a"/></linearGradient>
+<linearGradient id="hGreen" x1="0" x2="1"><stop offset="0" stop-color="#9fcf6d"/><stop offset=".5" stop-color="#c4e58a"/><stop offset="1" stop-color="#8fc060"/></linearGradient>
+<radialGradient id="hGlow"><stop offset="0" stop-color="#ff8a3c" stop-opacity=".65"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
+<clipPath id="hBk"><path d="M205 258V352Q205 366 219 366H281Q295 366 295 352V258Z"/></clipPath>
+<clipPath id="hFl"><path d="M96 278H124V312L160 358Q166 380 146 380H74Q54 380 60 358L96 312Z"/></clipPath>
+<clipPath id="hFn"><path d="M242 84H258V102C300 116 304 166 272 196L258 218V236H242V218L228 196C196 166 200 116 242 102Z"/></clipPath>
+</defs>
+<g transform="translate(0,24)">
+<rect x="-300" y="380" width="1100" height="120" fill="#d9cfae"/><rect x="-300" y="380" width="1100" height="5" fill="#c7bb92"/>
+<ellipse cx="110" cy="382" rx="58" ry="5" fill="#8a7a4a" opacity=".2"/><ellipse cx="420" cy="382" rx="52" ry="5" fill="#8a7a4a" opacity=".2"/>
+<!-- statif + corong pisah -->
+<rect x="318" y="372" width="58" height="8" rx="4" fill="#5d6a5c"/><rect x="343" y="110" width="6" height="266" rx="3" fill="#7d8a7a"/>
+<rect x="296" y="148" width="50" height="5" rx="2.5" fill="#7d8a7a"/><rect x="291" y="141" width="12" height="19" rx="3" fill="#315d45"/>
+<rect x="244" y="74" width="12" height="14" rx="3" fill="#5d6a5c"/>
+<g clip-path="url(#hFn)"><rect x="190" y="130" width="120" height="58" fill="url(#hOil)"><animate attributeName="y" values="130;133;130" dur="3s" repeatCount="indefinite"/></rect><rect x="190" y="186" width="120" height="60" fill="url(#hGly)"/><rect x="190" y="185" width="120" height="3" fill="#5a3519" opacity=".6"/></g>
+<path d="M242 84H258V102C300 116 304 166 272 196L258 218V236H242V218L228 196C196 166 200 116 242 102Z" fill="url(#hGlass)" stroke="#b7cdbd" stroke-width="3" stroke-linejoin="round"/>
+<path d="M220 128C212 142 212 160 222 176" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+<g><animateTransform attributeName="transform" type="rotate" values="0 250 227;0 250 227;90 250 227;90 250 227;0 250 227" keyTimes="0;.35;.45;.6;.7" dur="5s" repeatCount="indefinite"/><rect x="232" y="224" width="36" height="6" rx="3" fill="#315d45"/><circle cx="250" cy="227" r="6" fill="#315d45"/></g>
+<circle cx="250" r="3.2" fill="#e9c85d"><animate attributeName="cy" values="242;304" keyTimes="0;1" dur="1.6s" calcMode="spline" keySplines=".5 0 1 1" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<!-- hot plate + beaker -->
+<ellipse cx="250" cy="384" rx="86" ry="14" fill="url(#hGlow)"><animate attributeName="opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></ellipse>
+<rect x="190" y="366" width="120" height="14" rx="5" fill="#5d6a5c"/><rect x="190" y="366" width="120" height="4" rx="2" fill="#c75b2a"><animate attributeName="fill" values="#c75b2a;#ef8a45;#c75b2a" dur="2.4s" repeatCount="indefinite"/></rect><circle cx="294" cy="375" r="3" fill="#efcf67"/>
+<g clip-path="url(#hBk)"><path d="M190 308q12-7 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0V370H190Z" fill="url(#hOil)"><animateTransform attributeName="transform" type="translate" values="0 0;-48 0" dur="3s" repeatCount="indefinite"/></path>
+<circle cx="226" r="3" fill="#fff" opacity="0"><animate attributeName="cy" values="360;316" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.2s" repeatCount="indefinite"/></circle>
+<circle cx="252" r="2.4" fill="#fff" opacity="0"><animate attributeName="cy" values="360;316" dur="1.8s" begin="-.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="1.8s" begin="-.7s" repeatCount="indefinite"/></circle>
+<circle cx="274" r="3.4" fill="#fff" opacity="0"><animate attributeName="cy" values="360;316" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/></circle></g>
+<path d="M205 258V352Q205 366 219 366H281Q295 366 295 352V258" fill="url(#hGlass)" stroke="#b7cdbd" stroke-width="4" stroke-linejoin="round"/>
+<path d="M205 290h12M205 312h8M205 334h12" stroke="#fff" stroke-width="2.5" opacity=".9"/><rect x="214" y="266" width="4" height="70" rx="2" fill="#fff" opacity=".6"/>
+<!-- Erlenmeyer -->
+<g clip-path="url(#hFl)"><path d="M40 348q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V384H40Z" fill="url(#hGreen)"><animateTransform attributeName="transform" type="translate" values="0 0;-40 0" dur="2.6s" repeatCount="indefinite"/></path>
+<circle cx="96" r="2.6" fill="#fff" opacity="0"><animate attributeName="cy" values="374;350" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2s" repeatCount="indefinite"/></circle>
+<circle cx="120" r="3" fill="#fff" opacity="0"><animate attributeName="cy" values="374;350" dur="2.4s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.4s" begin="-1s" repeatCount="indefinite"/></circle></g>
+<path d="M96 278H124V312L160 358Q166 380 146 380H74Q54 380 60 358L96 312Z" fill="url(#hGlass)" stroke="#b7cdbd" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="92" y="272" width="36" height="7" rx="3.5" fill="#fff" stroke="#b7cdbd" stroke-width="2"/><path d="M101 284v24" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+<!-- kacamata pelindung -->
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.5s" repeatCount="indefinite"/>
+<path d="M376 362C362 360 354 368 357 376M464 362C478 360 486 368 483 376" stroke="#2f3b34" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="374" y="346" width="44" height="30" rx="13" fill="#bfe3e8" stroke="#2b2b2b" stroke-width="4"/><rect x="422" y="346" width="44" height="30" rx="13" fill="#bfe3e8" stroke="#2b2b2b" stroke-width="4"/>
+<rect x="414" y="355" width="12" height="7" rx="3" fill="#2b2b2b"/><path d="M383 354l10-3M431 354l10-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></g>
+</g></svg>
+<div class="float-chip c1"><svg class="chip-ico" viewBox="0 0 16 16"><rect x="1" y="5" width="6" height="6" rx="2.5" fill="#bfe3e8" stroke="#2b2b2b"/><rect x="9" y="5" width="6" height="6" rx="2.5" fill="#bfe3e8" stroke="#2b2b2b"/><path d="M7 8h2" stroke="#2b2b2b"/></svg>K3 dulu</div><div class="float-chip c2"><svg class="chip-ico" viewBox="0 0 16 16"><rect x="6.5" y="1.5" width="3" height="9" rx="1.5" fill="#fff" stroke="#c0463a"/><circle cx="8" cy="12" r="3" fill="#e0584a"/></svg>±60°C</div><div class="float-chip c3"><svg class="chip-ico" viewBox="0 0 16 16"><path d="M8 1.5C8 1.5 3.5 7 3.5 10a4.5 4.5 0 0 0 9 0C12.5 7 8 1.5 8 1.5Z" fill="#e9c85d" stroke="#b8902a"/></svg>Minyak</div><div class="float-chip c4"><svg class="chip-ico" viewBox="0 0 16 16"><path d="M6 1.5h4M7 1.5v4.5L2.5 13.2Q2 14.5 3.5 14.5h9q1.5 0 1-1.3L9 6V1.5" fill="#c4e58a" stroke="#315d45" stroke-linejoin="round"/></svg>Transesterifikasi</div></div>
+</div></section>
+
+<section class="sec sec-pengertian" id="pengertian"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">01 - WHAT IS BIODIESEL</div><h2>Apa itu <em>biodiesel?</em></h2></div><p>Kenali dulu bahan bakar yang akan kamu buat di lab virtual ini.</p></div>
+<div class="def-layout">
+<div class="def-card">
+<div><span class="def-emoji">🌿</span><h3>Pengertian biodiesel</h3><p><b>Biodiesel</b> adalah bahan bakar nabati berupa <b>metil ester asam lemak</b>. Biodiesel dibuat dari minyak (nabati atau lemak) yang direaksikan dengan metanol dan katalis basa seperti KOH lewat reaksi <b>transesterifikasi</b>. Dari reaksi ini juga dihasilkan <b>gliserol</b> sebagai produk samping. Biodiesel dapat dipakai sebagai bahan bakar mesin diesel, murni maupun dicampur solar.</p></div>
+<div class="def-eq">
+<div class="eq-box"><span>🛢️</span><b>Minyak</b><small>trigliserida</small></div><div class="eq-op">+</div>
+<div class="eq-box"><span>🧴</span><b>Metanol</b><small>alkohol</small></div><div class="eq-op">→</div>
+<div class="eq-box out"><span>🌿</span><b>Biodiesel</b><small>metil ester</small></div><div class="eq-op">+</div>
+<div class="eq-box out"><span>🍯</span><b>Gliserol</b><small>produk samping</small></div>
+<div class="eq-cat" style="width:100%">Katalis KOH · reaksi pada suhu sekitar 60°C</div>
+</div>
+</div>
+<div class="def-points">
+<div class="def-point"><small>01 / BAHAN</small><h4>Berasal dari minyak</h4><p>Bahan bakunya minyak yang mengandung trigliserida, diukur dulu volumenya sebelum diproses.</p></div>
+<div class="def-point"><small>02 / PROSES</small><h4>Transesterifikasi</h4><p>Pada praktik ini reaksi dilakukan dua tahap untuk mendapatkan rendemen biodiesel yang lebih banyak.</p></div>
+<div class="def-point"><small>03 / HASIL</small><h4>Dicuci lalu dikeringkan</h4><p>Setelah gliserol dipisahkan, biodiesel dicuci sampai pH 7 lalu dikeringkan dengan vakum sampai jernih.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec sec-alat" id="alat"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">02 - GET TO KNOW YOUR TOOLS</div><h2>Kenalan dengan <em>alat &amp; bahan</em></h2></div><p>Klik kartu untuk melihat fungsi dan catatan keselamatan.</p></div>
+<div class="tab-row"><button class="chip active" data-catalog="alat">⚗️ Alat laboratorium</button><button class="chip" data-catalog="bahan">🧪 Bahan pembelajaran</button></div>
+<div class="catalog-grid" id="catalogGrid"></div>
+</div></section>
+
+<section class="safety-section sec sec-k3 section-pad" id="k3">
+<div class="section-wrap">
+<div class="section-heading"><div><div class="eyebrow">03 - SAFETY FIRST</div><h2>Siapkan diri sebelum<br><em>masuk laboratorium</em></h2></div><p>Avatar blocky full body ini akan memakai APD satu per satu. Lengkapi 5/5 untuk membuka simulasi.</p></div>
+<div class="safety-layout">
+<div class="character-card">
+<div class="character-top"><span>AVATAR LAB - BLOCKY STYLE</span><span>● FULL BODY</span></div>
+<div class="avatar-stage">
+<div class="avatar-shadow"></div>
+<div class="avatar-3d" id="avatar">
+<div class="ppe-vent" id="wornVent"></div>
+<div class="block-hair"></div>
+<div class="block-head"><i class="eye eye-l"></i><i class="eye eye-r"></i><i class="blush blush-l"></i><i class="blush blush-r"></i><i class="smile"></i></div>
+<div class="block-neck"></div>
+<div class="block-torso"></div><div class="block-shirt"></div>
+<div class="block-arm arm-l"></div><div class="block-arm arm-r"></div>
+<div class="block-hand hand-l"></div><div class="block-hand hand-r"></div>
+<div class="block-leg leg-l"></div><div class="block-leg leg-r"></div>
+<div class="block-shoe shoe-l"></div><div class="block-shoe shoe-r"></div>
+<div class="ppe-goggles" id="wornGoggles"><i></i><i></i></div><div class="ppe-gloves" id="wornGloves"><i></i><i></i></div><div class="ppe-coat" id="wornCoat"><i></i><b></b></div>
+</div>
+<div class="avatar-speech" id="avatarSpeech">Hai! Aku avatar blocky. Yuk lengkapi APD-ku!</div>
+</div>
+<div class="character-foot">✳ Klik perlengkapan di samping. Avatar tetap full body dari kepala sampai sepatu.</div>
+</div>
+<div class="ppe-panel">
+<div class="ppe-panel-head"><div><h3>Perlengkapan APD</h3><p>Klik untuk pasang / lepas.</p></div><span class="ppe-count" id="ppeCount">0/5</span></div>
+<div class="ppe-items">
+<button class="ppe-item" data-ppe="coat"><span class="ppe-emoji">🥼</span><span><b>Jas laboratorium</b><small>Melindungi kulit dan pakaian.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="gloves"><span class="ppe-emoji">🧤</span><span><b>Sarung tangan kimia</b><small>Melindungi tangan dari bahan korosif.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="goggles"><span class="ppe-emoji">🥽</span><span><b>Kacamata pelindung</b><small>Melindungi mata dari percikan.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="shoes"><span class="ppe-emoji">👟</span><span><b>Sepatu tertutup</b><small>Melindungi kaki, wajib di lab.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="vent"><span class="ppe-emoji">🌬️</span><span><b>Kontrol paparan uap</b><small>Lemari asam / ventilasi.</small></span><span class="equip-state">＋</span></button>
+</div>
+<div class="safety-warning"><b>⚠️ Ingat!</b><p>Metanol beracun dan mudah terbakar, KOH korosif. Ini hanya simulasi virtual, jangan coba sendiri.</p></div>
+<div><div style="display:flex;justify-content:space-between;font-size:9px"><b>Persiapan keselamatan</b><span id="safetyPercent">0%</span></div><div class="progress-track" style="margin-top:6px"><div id="safetyBar"></div></div></div>
+<button class="btn btn-primary btn-wide" id="safetyComplete" disabled style="margin-top:12px">Lengkapi APD untuk membuka simulasi →</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-simulasi" id="simulasi"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">04 - VIRTUAL EXPERIMENT</div><h2>Masuk ke <em>simulasi 7 tahap</em></h2></div><p>Tujuan: menjelaskan cara pembuatan biodiesel skala laboratorium. Ikuti urutan yang benar, dari persiapan sampai pengeringan vakum.</p></div>
+<div class="sim-lock" id="simLock"><span style="font-size:22px">🔒</span><div><b>Laboratorium masih terkunci</b><p style="font-size:11px;color:#8c9484;margin:2px 0">Selesaikan K3 dulu.</p></div><a class="btn btn-outline" href="#k3">Ke K3</a></div>
+<div class="sim-workspace is-locked" id="simWorkspace">
+<div class="sim-main">
+<div class="sim-toolbar"><div>● VIRTUAL LAB IN SESSION</div><span>7 STAGES · SAFE DATA</span></div>
+<div class="sim-scene"><div class="scene-beaker"><div class="scene-liquid" id="sceneLiquid"></div></div><div class="scene-label" id="sceneLabel">TAHAP 1 - PERSIAPAN</div><div class="scene-tag">✳ 7 TAHAP</div></div>
+<div class="sim-bottom"><div><small>TAHAP PEMBELAJARAN</small><b id="simStageName">1. Persiapan Alat &amp; Rangkaian</b></div><div class="sim-controls"><button class="icon-btn" id="simReset">↺</button><button class="btn btn-primary" id="simNext">Mulai →</button></div></div>
+<div id="simDetail" class="stage-detail" style="margin:0 18px 18px"></div>
+</div>
+<aside class="sim-side">
+<div class="side-title"><span>YOUR PROGRESS</span><b id="simPercent">0%</b></div>
+<div class="progress-track" style="margin-top:8px"><div id="simBar"></div></div>
+<div class="stage-list" id="stageList"></div>
+<div class="stage-detail"><b>💡 Transesterifikasi 2 tahap:</b><br>Dilakukan untuk mendapatkan rendemen biodiesel yang lebih banyak. Tahap 1 memakai 80% dari total metanol dan katalis KOH (sama seperti metode satu tahap), sisanya 20% dipakai pada tahap 2.</div>
+</aside>
+</div>
+</div></section>
+
+<section class="test-section sec sec-uji section-pad" id="uji">
+<div class="section-wrap">
+<div class="section-heading"><div><div class="eyebrow">05 - OBSERVE &amp; LEARN</div><h2>Uji lab <em>interaktif</em></h2></div><p>Praktikum virtual 6 tahap: masukkan bahan, panaskan, pisahkan gliserol, cuci, lalu keringkan. Harus urut, tidak bisa loncat.</p></div>
+<div class="test-progress-card">
+<div style="display:flex;justify-content:space-between"><div><b>📊 Progress Uji Lab</b><br><small style="color:#8c9686">Ikuti 6 tahap berurutan</small></div><strong id="testPercent" style="font-size:20px;color:#315d45">0%</strong></div>
+<div class="dual-progress"><div><span>Tahap 1 - 3</span><div class="progress-track"><div id="testBar1"></div></div></div><div><span>Tahap 4 - 6</span><div class="progress-track"><div id="testBar2"></div></div></div></div>
+<p id="testProgressText" style="font-size:12px;margin-top:10px">Progress Uji Lab: 0% - Belum mulai</p>
+<div class="lab-steps" id="labSteps"></div>
+<p id="lockInfo" style="font-size:11px;background:#fff6dc;border:1px solid #f0e3b7;padding:10px;border-radius:10px;margin:0"></p>
+</div>
+<div class="test-workspace">
+<div class="test-visual-card">
+<div style="display:flex;justify-content:space-between;font-size:8px;font-weight:900;color:#88927f"><span>VIRTUAL GLASSWARE</span><span>6 STAGES</span></div>
+<div class="pour-scene" id="pourScene">
+<div class="pour-caption" id="pourCaption">WADAH PENGAMATAN VIRTUAL</div>
+<div class="stream" id="stream"></div>
+<div class="pour-funnel" id="funnel" title="Corong pisah"><div class="funnel-neck"></div><div class="funnel-bowl"><div class="funnel-liquid" id="funnelLiquid"></div></div><div class="funnel-tap"></div></div>
+<div class="pour-beaker" id="pourBeaker" title="Beaker glass"><div class="pour-liquid" id="pourLiquid"><div class="layer-gly" id="layerGly"></div></div><div class="bubbles" id="bubbles"></div></div>
+<div class="hotplate" id="hotplate"></div>
+<div class="thermo"><span id="thermoText">28°C</span><div class="thermo-fill" id="thermoFill"></div></div>
+</div>
+<div class="observation" id="observation"><span>✳</span><p>Belum ada pengamatan. Mulai dari Tahap 1.</p></div>
+</div>
+<div class="test-action-card">
+<div style="display:flex;justify-content:space-between"><div><span class="eyebrow">SIMULATION STEPS</span><h3 id="testStepTitle" style="font:900 20px Nunito;color:#315d45;margin:6px 0 0"></h3></div><span id="testStepNumber" style="font-size:22px;font-weight:900;color:#d2a932">01</span></div>
+<p id="testStepDesc" style="font-size:12px;color:#7a826f;line-height:1.7"></p>
+<div id="labPanel"></div>
+<button class="btn btn-outline btn-wide" id="testReset" style="margin-top:14px">↻ Ulangi simulasi</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-manfaat" id="manfaat"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">06 - A GREENER TOMORROW</div><h2>Energi alternatif,<br><em>peluang yang baik</em></h2></div><p>Biodiesel dari minyak nabati yang dikelola benar bisa jadi bagian dari bauran energi.</p></div>
+<div class="benefit-grid">
+<article class="benefit-card benefit-green"><span style="font-size:28px">🌱</span><br><small style="font-size:8px;letter-spacing:1.4px">01 / LINGKUNGAN</small><h3 style="font:900 24px Nunito">Memanfaatkan sumber terbarukan</h3><p style="font-size:12px">Bahan baku nabati dapat menjadi salah satu sumber energi alternatif.</p></article>
+<article class="benefit-card benefit-yellow"><span style="font-size:28px">♻️</span><br><small style="font-size:8px;letter-spacing:1.4px">02 / LIMBAH</small><h3 style="font:900 24px Nunito">Memberi nilai pada minyak bekas</h3><p style="font-size:12px">Minyak bekas yang dikelola benar berpotensi jadi bahan baku.</p></article>
+<article class="benefit-card benefit-cream"><span style="font-size:28px">⚡</span><br><small style="font-size:8px;letter-spacing:1.4px">03 / ENERGI</small><h3 style="font:900 24px Nunito">Mendukung diversifikasi energi</h3><p style="font-size:12px">Biodiesel bisa jadi bagian dari bauran energi bersama sumber lain.</p></article>
+</div>
+</div></section>
+
+<section class="quiz-section sec sec-kuis section-pad" id="kuis">
+<div class="section-wrap quiz-layout">
+<div class="quiz-copy"><div class="eyebrow" style="color:#efcf67">07 - CHECK YOUR KNOWLEDGE</div><h2>Seberapa kenal kamu dengan <em style="color:#efcf67;font-style:normal">biodiesel?</em></h2><p style="color:#c9d6c5;font-size:13px;max-width:420px">Jawab 5 pertanyaan tentang 7 tahap tadi.</p></div>
+<div class="quiz-card">
+<div style="display:flex;justify-content:space-between;font-size:9px;font-weight:900;color:#8a9b79"><span>QUICK QUIZ</span><span id="quizCounter">01 / 05</span></div>
+<div class="progress-track" style="margin:12px 0"><div id="quizProgress"></div></div>
+<div id="quizContent"><h3 id="quizQuestion" style="font:900 19px Nunito;color:#315d45">Pertanyaan</h3><div class="quiz-options" id="quizOptions"></div><p id="quizFeedback" style="min-height:20px;font-size:11px;color:#5c6b5a"></p><button class="btn btn-primary btn-wide" id="quizNext" disabled>Lanjut →</button></div>
+<div class="quiz-finish hidden" id="quizFinish" style="text-align:center"><div style="font-size:44px">🏆</div><h3 style="font:900 22px Nunito;color:#315d45">Good job!</h3><p id="quizScoreText">Skor kamu: 0/5</p><button class="btn btn-primary" id="quizAgain">Coba lagi ↻</button></div>
+</div>
+</div>
+</section>
+<div class="pager"><div class="pager-in"><button class="btn btn-outline" id="pgBack"></button><div class="pager-dots" id="pgDots"></div><button class="btn btn-primary" id="pgNext"></button></div></div>
+</main>
+<footer class="site-footer"><div class="section-wrap footer-inner"><span style="font-weight:900">bio<b style="color:#efcf67">lab</b></span><span style="font-size:11px">Explore science. Imagine a greener future.</span><a href="#home" style="color:#efcf67;font-size:11px;font-weight:800">Kembali ke atas ↑</a></div><div class="section-wrap footer-bottom"><span>© 2026 BioLab</span><span>Educational simulation · Not a real laboratory procedure</span></div></footer>
+
+<div class="modal-backdrop" id="itemModal"><div class="item-modal"><button class="modal-close" id="modalClose">×</button><div class="modal-visual" id="modalVisual">⚗️</div><div class="modal-content"><span class="eyebrow" id="modalCategory">LAB</span><h3 id="modalTitle">Nama item</h3><p id="modalDescription" style="font-size:12px;color:#7a826f"></p><div class="modal-note" id="modalNote"></div></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s); const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const toast=(m)=>{const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)};
+const setText=(s,v)=>{const el=$(s);if(el)el.textContent=v}; const setStyle=(s,p,v)=>{const el=$(s);if(el)el.style[p]=v}; const on=(s,e,cb)=>{const el=$(s);if(el)el.addEventListener(e,cb)};
+// gelembung hero
+(()=>{const h=$('#heroBubbles');for(let i=0;i<10;i++){const b=document.createElement('i');b.className='hero-bubble';const s=8+Math.random()*18;b.style.cssText=`width:${s}px;height:${s}px;left:${8+Math.random()*84}%;animation-delay:${-Math.random()*7}s;animation-duration:${5+Math.random()*5}s`;h.append(b)}})();
+
+// KATALOG ALAT & BAHAN (sesuai slide)
+const catalog={alat:[
+{name:'Reaktor biodiesel',emoji:'⚗️',tag:'GLASSWARE',desc:'Labu reaksi tempat minyak dipanaskan dan direaksikan dengan metoksida.',note:'Periksa kaca, jangan pakai jika retak.'},
+{name:'Kondensor',emoji:'🧊',tag:'GLASSWARE',desc:'Dipasang pada reaktor dan dihubungkan dengan selang untuk aliran air pendingin.',note:'Pastikan aliran air lancar dan selang terpasang kuat.'},
+{name:'Pompa aquarium & selang',emoji:'🔌',tag:'INSTRUMENT',desc:'Memompa air agar mengalir ke kondensor.',note:'Hanya animasi di modul ini.'},
+{name:'Hot plate magnetic stirrer',emoji:'♨️',tag:'INSTRUMENT',desc:'Memanaskan sekaligus mengaduk campuran sampai suhu 60°C.',note:'Permukaan tetap panas setelah dimatikan.'},
+{name:'Corong pisah',emoji:'🔻',tag:'GLASSWARE',desc:'Memisahkan fasa atas (biodiesel) dan fasa bawah (gliserol).',note:'Perlu pelatihan dan pengawasan.'},
+{name:'Termometer',emoji:'🌡️',tag:'INSTRUMENT',desc:'Mengukur suhu reaksi agar tetap di sekitar 60°C.',note:'Pilih sensor sesuai kebutuhan.'},
+{name:'Gelas ukur',emoji:'📏',tag:'GLASSWARE',desc:'Mengukur volume minyak (V minyak) dan volume air pencuci.',note:'Baca meniskus sejajar mata.'},
+{name:'Neraca analitik',emoji:'⚖️',tag:'INSTRUMENT',desc:'Timbangan presisi untuk menimbang bahan.',note:'Letakkan di permukaan stabil.'},
+{name:'Peralatan vakum',emoji:'🌀',tag:'INSTRUMENT',desc:'Dipakai pada pengeringan vakum untuk menguapkan sisa air dari biodiesel.',note:'Periksa sambungan kaca sebelum dipakai.'}],
+bahan:[
+{name:'Minyak',emoji:'🛢️',tag:'BAHAN BAKU',desc:'Bahan baku yang volumenya diukur lebih dulu (V minyak).',note:'Komposisi minyak bisa bervariasi.'},
+{name:'Metanol',emoji:'🧴',tag:'BAHAN KIMIA',desc:'Alkohol sederhana, reaktan transesterifikasi.',note:'Beracun dan mudah terbakar.'},
+{name:'KOH',emoji:'🧪',tag:'BAHAN KIMIA',desc:'Basa kuat sebagai katalis, dilarutkan dalam metanol.',note:'Korosif, perlu personel terlatih.'},
+{name:'Katalis metoksida',emoji:'⚗️',tag:'KATALIS',desc:'Campuran metanol dan KOH. Tahap 1 memakai 80%, tahap 2 memakai 20%.',note:'Tangani di lemari asam dengan APD lengkap.'},
+{name:'Air hangat 50°C',emoji:'🚿',tag:'PENCUCIAN',desc:'Mencuci biodiesel 3 kali, volume 30% dari volume minyak, sampai pH 7.',note:'Kelola limbah cucian sesuai prosedur.'},
+{name:'Gliserol',emoji:'🍯',tag:'PRODUK SAMPING',desc:'Fasa bawah yang dipisahkan lewat corong pisah.',note:'Pada tahap 2 jumlah gliserol lebih sedikit.'},
+{name:'Biodiesel',emoji:'🌿',tag:'PRODUK',desc:'Fasa atas hasil reaksi, dicuci dan dikeringkan sampai jernih.',note:'Jernih saja belum cukup untuk menentukan mutu.'}]};
+function renderCatalog(t='alat'){const g=$('#catalogGrid');g.innerHTML='';catalog[t].forEach(it=>{const c=document.createElement('button');c.className='catalog-card';c.innerHTML=`<div class="catalog-emoji">${it.emoji}</div><small>${it.tag}</small><b>${it.name}</b><p>${it.desc}</p>`;c.onclick=()=>{setText('#modalVisual',it.emoji);setText('#modalCategory',it.tag);setText('#modalTitle',it.name);setText('#modalDescription',it.desc);setText('#modalNote','✳ Catatan: '+it.note);$('#itemModal').classList.add('open')};g.append(c)})}
+on('#modalClose','click',()=>$('#itemModal').classList.remove('open')); on('#itemModal','click',e=>{if(e.target===$('#itemModal'))$('#itemModal').classList.remove('open')});
+$$('[data-catalog]').forEach(b=>b.addEventListener('click',()=>{$$('[data-catalog]').forEach(x=>x.classList.toggle('active',x===b));renderCatalog(b.dataset.catalog)})); renderCatalog();
+on('#menuToggle','click',()=>$('#mainNav')?.classList.toggle('open'));
+
+// K3 - Avatar Blocky
+const equipped=new Set(); const ppeMap={coat:'wornCoat',gloves:'wornGloves',goggles:'wornGoggles',shoes:null,vent:'wornVent'}; const ppeLabels={coat:'Jas lab terpasang!',gloves:'Sarung tangan terpasang!',goggles:'Kacamata terpasang!',shoes:'Sepatu tertutup terpasang!',vent:'Lemari asam menyala!'};
+$$('.ppe-item[data-ppe]').forEach(btn=>{btn.addEventListener('click',()=>{const k=btn.dataset.ppe;const st=$('.equip-state',btn);if(equipped.has(k)){equipped.delete(k);btn.classList.remove('equipped');st.textContent='＋'}else{equipped.add(k);btn.classList.add('equipped');st.textContent='✓'}const vid=ppeMap[k];if(vid){const v=$('#'+vid);if(v)v.style.display=equipped.has(k)?'block':'none'}$('#avatar').classList.toggle('has-shoes',equipped.has('shoes'));setText('#ppeCount',`${equipped.size}/5`);setText('#safetyPercent',`${equipped.size*20}%`);setStyle('#safetyBar','width',`${equipped.size*20}%`);setText('#avatarSpeech',equipped.has(k)?ppeLabels[k]:'Perlengkapan dilepas.');const comp=$('#safetyComplete');comp.disabled=equipped.size!==5;comp.innerHTML=equipped.size===5?'Buka simulasi →':'Lengkapi APD untuk membuka simulasi →';updatePager()})});
+on('#safetyComplete','click',()=>{if(equipped.size!==5)return;$('#simLock').style.display='none';$('#simWorkspace').classList.remove('is-locked');toast('K3 lengkap! 7 tahap terbuka!');location.hash='simulasi'});
+
+// 7 TAHAP (sesuai slide presentasi)
+const stages=[
+{name:'1. Persiapan Alat & Rangkaian',label:'TAHAP 1 - PERSIAPAN',liquid:22,sub:'Alat, rangkaian, ukur minyak',detail:'<b>Apa yang dilakukan:</b> Ukur volume minyak (V minyak). Siapkan reaktor biodiesel di atas hot plate stirrer dan pasang kondensor.<br><b>Rangkaian alat:</b> Kondensor dihubungkan dengan selang, dan aliran air dipompa oleh pompa aquarium.<br><b>Tips:</b> Jangan mulai kalau APD belum lengkap.'},
+{name:'2. Transesterifikasi Tahap 1',label:'TAHAP 2 - TRANS 1',liquid:40,sub:'60°C, metoksida 80%, 1 jam',detail:'<b>Apa yang dilakukan:</b> Masukkan minyak ke dalam reaktor biodiesel, pasang kondensor, lalu panaskan sambil diaduk sampai suhu 60°C. Masukkan katalis metoksida (80% dari total), hitung waktu awal reaksi (trans 1).<br><b>Kondisi:</b> Pertahankan reaksi pada suhu 60°C selama 1 jam.'},
+{name:'3. Pemisahan Gliserol (1)',label:'TAHAP 3 - PEMISAHAN 1',liquid:52,sub:'Corong pisah, 2 fasa',detail:'<b>Apa yang terjadi:</b> Masukkan ke dalam corong pisah, diamkan sampai terbentuk 2 fasa. Fasa atas biodiesel dan fasa bawah gliserol.<br><b>Langkah:</b> Pisahkan fasa gliserol.'},
+{name:'4. Transesterifikasi Tahap 2',label:'TAHAP 4 - TRANS 2',liquid:62,sub:'60°C, metoksida 20%, 1 jam',detail:'<b>Apa yang dilakukan:</b> Fasa biodiesel dipanaskan kembali sampai suhu 60°C. Masukkan katalis metoksida (20%), hitung waktu awal reaksi (trans 2).<br><b>Kondisi:</b> Pertahankan reaksi pada suhu 60°C selama 1 jam.'},
+{name:'5. Pemisahan Gliserol (2)',label:'TAHAP 5 - PEMISAHAN 2',liquid:70,sub:'Gliserol lebih sedikit',detail:'<b>Apa yang terjadi:</b> Masukkan ke dalam corong pisah, diamkan sampai terbentuk 2 fasa. Fasa atas biodiesel dan fasa bawah gliserol.<br><b>Langkah:</b> Pisahkan fasa gliserol (gliserol akan lebih sedikit dibanding pemisahan pertama).'},
+{name:'6. Pencucian',label:'TAHAP 6 - PENCUCIAN',liquid:80,sub:'Air 50°C, 3 kali, pH 7',detail:'<b>Apa yang dilakukan:</b> Pencucian memakai air hangat pada suhu 50°C sampai air pencuci berwarna jernih dan pH-nya 7.<br><b>Cara:</b> Pengadukan dilakukan secara perlahan. Air cuci dipisahkan setelah terbentuk dua fasa antara biodiesel dan fasa air.<br><b>Takaran:</b> Dilakukan 3 kali, volume pencucian 30% dari volume minyak.'},
+{name:'7. Pengeringan Vakum',label:'TAHAP 7 - PENGERINGAN VAKUM',liquid:88,sub:'100°C selama 30 menit',detail:'<b>Apa yang dilakukan:</b> Biodiesel yang sudah dicuci dikeringkan dengan vakum sampai biodiesel menjadi jernih.<br><b>Kondisi:</b> Biodiesel dipanaskan dalam suhu 100°C selama 30 menit.'}
+];
+let simIndex=0;
+function updateSim(){const st=stages[simIndex];setText('#simStageName',st.name);setText('#sceneLabel',st.label);setStyle('#sceneLiquid','height',st.liquid+'%');$('#simDetail').innerHTML=st.detail;const pct=Math.round(((simIndex+1)/stages.length)*100);setText('#simPercent',pct+'%');setStyle('#simBar','width',pct+'%');const nxt=$('#simNext');nxt.innerHTML=simIndex===stages.length-1?'Selesai ✓':'Lanjutkan →';const list=$('#stageList');list.innerHTML=stages.map((it,idx)=>`<div class="stage-item ${idx===simIndex?'current':''} ${idx>simIndex?'locked':''}"><span>0${idx+1}</span><div><b>${it.name}</b><small>${it.sub}</small></div><i>${idx<simIndex?'✓':idx===simIndex?'●':'○'}</i></div>`).join('')}
+on('#simNext','click',()=>{if(simIndex<stages.length-1){simIndex++;updateSim();toast('Lanjut ke '+stages[simIndex].name)}else{toast('7 tahap simulasi selesai! Lanjut ke Uji Lab.');location.hash='uji'}}); on('#simReset','click',()=>{simIndex=0;updateSim();toast('Simulasi diulang.')}); updateSim();
+
+// UJI LAB INTERAKTIF (alur proses dari project LabMaya, tampilan BioLab)
+const LS=[
+{n:'Bahan 80%',i:'🫙',g:'Tambahkan 80% bahan ke dalam reaktor. Klik setiap bahan.'},
+{n:'Pemanasan',i:'🌡️',g:'Panaskan campuran sampai sekitar 60°C. Atur slider suhu lalu mulai.'},
+{n:'Bahan 20%',i:'🧫',g:'Tambahkan sisa 20% bahan untuk menyempurnakan reaksi.'},
+{n:'Pemisahan',i:'⚗️',g:'Tunggu terbentuk 2 fasa, lalu buang gliserol lewat keran corong pisah.'},
+{n:'Pencucian',i:'🚿',g:'Cuci biodiesel 3 kali dengan air hangat 50°C sampai pH 7.'},
+{n:'Pengeringan',i:'💨',g:'Panaskan sekitar 100°C untuk menguapkan sisa air sampai biodiesel jernih.'}];
+const BAHAN=[[['🛢️','Minyak','Masuk ke reaktor biodiesel'],['🧴','Metanol 80%','80% dari total metanol'],['🧪','Katalis KOH 80%','80% dari total KOH']],[['🧴','Sisa metanol 20%','20% sisa metanol'],['🧪','Sisa KOH 20%','20% sisa KOH']]];
+const PH=[10,9,8,7];
+const L0=()=>({cur:0,done:[0,0,0,0,0,0],b:[[0,0,0],[0,0]],heated:0,sep:0,wash:0,washing:0,dried:0,t:28,t2:28,busy:0,tm:[]});
+let L=L0();
+const clrT=()=>{L.tm.forEach(t=>{clearInterval(t);clearTimeout(t)});L.tm=[];L.busy=0};
+const later=(f,ms)=>{L.tm.push(setTimeout(f,ms))};
+const every=(f,ms)=>{const id=setInterval(f,ms);L.tm.push(id);return id};
+const obs=m=>{$('#observation').innerHTML='<span>✳</span><p>'+m+'</p>'};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function thermo(t){setText('#thermoText',t+'°C');setStyle('#thermoFill','height',Math.max(5,t-20)+'%');$('#hotplate').classList.toggle('hot',t>=45)}
+function stir(){const b=$('#pourBeaker');b.classList.remove('stir');void b.offsetWidth;b.classList.add('stir');setTimeout(()=>b.classList.remove('stir'),2600)}
+function pour(){const f=$('#funnel');f.classList.add('pouring');setStyle('#funnelLiquid','height','70%');setTimeout(()=>setStyle('#stream','height','46px'),250);setTimeout(()=>{setStyle('#stream','height','0');setStyle('#funnelLiquid','height','0');f.classList.remove('pouring')},1500)}
+
+function paint(){const k=L.cur;let l=6,c='rxn',g=0,t=28;
+ if(k===0){l=[6,22,34,46][sum(L.b[0])];c=''}
+ else if(k===1){l=46;t=L.heated?60:L.t}
+ else if(k===2){l=46+sum(L.b[1])*8;t=60}
+ else if(k===3){l=L.sep===3?48:62;g=L.sep===2?24:0;t=L.sep?40:60}
+ else if(k===4){l=52;c=L.washing?'milk':L.wash>=3?'clear':'rxn';t=50}
+ else{l=L.dried?48:52;c='clear';t=L.dried?100:L.t2}
+ setStyle('#pourLiquid','height',l+'%');$('#pourLiquid').className='pour-liquid '+c;setStyle('#layerGly','height',g+'%');thermo(t);
+ $('#bubbles').classList.toggle('on',t>=55);
+ setText('#pourCaption','TAHAP '+(k+1)+': '+LS[k].n.toUpperCase())}
+
+const item=(s,j)=>{const b=BAHAN[s][j],a=L.b[s][j];return `<button class="ppe-item ${a?'equipped':''}" onclick="labAdd(${s},${j})" ${a||L.busy?'disabled':''}><span class="ppe-emoji">${b[0]}</span><span><b>${b[1]}</b><small>${b[2]}</small></span><span class="equip-state">${a?'✓':'＋'}</span></button>`};
+const bar=(p,id)=>`<div class="progress-track" style="margin:10px 0 4px"><div ${id?'id="'+id+'"':''} style="width:${p}%"></div></div>`;
+const nextBtn=k=>L.done[k]&&k<5?`<button class="btn btn-primary btn-wide" style="margin-top:10px" onclick="labGo(${k+1})">Lanjut ke Tahap ${k+2}: ${LS[k+1].n} →</button>`:'';
+function panel(){const k=L.cur;let h='';
+ if(k===0||k===2){const s=k?1:0,m=BAHAN[s].length,c=sum(L.b[s]);h=`<div class="ppe-items">${BAHAN[s].map((_,j)=>item(s,j)).join('')}</div>${bar(c/m*100)}<small>${Math.round(c/m*100)}% bahan ditambahkan</small>`}
+ else if(k===1){const d=L.done[1]||L.busy?'disabled':'',v=L.heated?60:L.t;
+  h=`<label class="temp-box" style="display:block">🌡️ Suhu target: <span id="tVal">${v}</span>°C<input type="range" id="tSl" min="25" max="110" value="${v}" oninput="labTemp(this.value)" ${d}></label><div class="temp-msg" id="tMsg">${L.heated?'Reaksi stabil di 60°C selama 1 jam.':'Geser suhu ke sekitar 60°C (55–65°C).'}</div>${bar(L.heated?100:0,'timeFill')}<small id="timeTxt">${L.heated?60:0} / 60 menit</small><button class="btn btn-primary btn-wide" id="heatBtn" style="margin-top:10px" onclick="labHeat()" ${d}>${L.heated?'✅ Pemanasan selesai':'🔥 Mulai pemanasan'}</button>`}
+ else if(k===3){const st=[['Campuran didiamkan di corong pisah',L.sep>=2],['Terbentuk 2 fasa: biodiesel (atas), gliserol (bawah)',L.sep>=2],['Gliserol dibuang lewat keran',L.sep>=3]];
+  h=`<div class="lab-steplist">${st.map(s=>`<div class="${s[1]?'ok':''}">${s[1]?'✅':'⬜'} ${s[0]}</div>`).join('')}</div><div style="display:grid;gap:8px;margin-top:10px"><button class="btn btn-primary btn-wide" onclick="labSep()" ${L.sep||L.busy?'disabled':''}>${L.sep===0?'⏱️ Mulai pemisahan':L.sep===1?'⏱️ Memisahkan...':'✅ Pemisahan selesai'}</button><button class="btn btn-outline btn-wide" onclick="labDrain()" ${L.sep!==2||L.busy?'disabled':''}>🚰 Buka keran: buang gliserol</button></div>`}
+ else if(k===4){h=`<div class="wash-rounds">${[1,2,3].map(i=>`<div class="${L.wash>=i?'done':''}"><b>${i}</b><small>pH ${PH[i]}</small></div>`).join('')}</div><div class="temp-msg">Air hangat 50°C, volume 30% dari volume minyak, diaduk perlahan.</div><button class="btn btn-primary btn-wide" style="margin-top:10px" onclick="labWash()" ${L.wash>=3||L.busy?'disabled':''}>${L.wash>=3?'✅ Pencucian selesai':L.washing?'⏳ Sedang mencuci...':'💧 Cuci ke-'+(L.wash+1)+' dari 3'}</button>`}
+ else{const d=L.dried||L.busy?'disabled':'',v=L.dried?100:L.t2;
+  h=`<label class="temp-box" style="display:block">🌡️ Suhu pengeringan: <span id="tVal">${v}</span>°C<input type="range" id="tSl" min="25" max="110" value="${v}" oninput="labTemp(this.value)" ${d}></label><div class="temp-msg" id="tMsg">${L.dried?'Air sudah menguap, biodiesel jernih.':'Naikkan suhu sampai ±100°C.'}</div><div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-top:8px"><span>Kadar air</span><span id="waterPct">${L.dried?0:100}%</span></div>${bar(L.dried?0:100,'gaugeFill')}<button class="btn btn-primary btn-wide" style="margin-top:10px" onclick="labDry()" ${d}>${L.dried?'✅ Pengeringan selesai':'💨 Mulai pengeringan'}</button>${L.dried?'<div class="stage-detail">🏆 <b>Biodiesel jernih siap!</b><br>Semua tahap selesai. Ingat: jernih saja belum cukup untuk menentukan mutu.</div>':''}`}
+ return h+nextBtn(k)}
+
+function renderLab(){const nd=L.done.filter(Boolean).length,pct=Math.round(nd/6*100);
+ setText('#testPercent',pct+'%');setStyle('#testBar1','width',Math.min(100,nd/3*100)+'%');setStyle('#testBar2','width',nd>3?((nd-3)/3*100)+'%':'0%');
+ setText('#testProgressText','Progress Uji Lab: '+pct+'% - '+(nd===0?'Belum mulai':nd===6?'Semua tahap selesai':LS[nd-1].n+' selesai'));
+ setText('#lockInfo',nd===0?'🔒 Tahap berikutnya terkunci. Selesaikan Tahap 1 dulu.':nd<6?'🔓 '+nd+' tahap selesai. Lanjut ke Tahap '+(nd+1)+': '+LS[nd].n:'✓ Semua 6 tahap Uji Lab selesai.');
+ $('#labSteps').innerHTML=LS.map((s,k)=>{const lock=k>0&&!L.done[k-1];return `<button class="lab-step ${k===L.cur?'active':''} ${L.done[k]?'done':''} ${lock?'locked':''}" data-k="${k}" ${lock?'disabled':''}><span>${L.done[k]?'✓':s.i}</span>${k+1}. ${s.n}</button>`}).join('');
+ setText('#testStepTitle','Tahap '+(L.cur+1)+': '+LS[L.cur].n);setText('#testStepNumber','0'+(L.cur+1));setText('#testStepDesc',LS[L.cur].g);
+ $('#labPanel').innerHTML=panel();paint()}
+function labGo(k){if(L.busy)return toast('Tunggu proses selesai dulu.');if(k>0&&!L.done[k-1])return toast('Selesaikan tahap sebelumnya dulu 🔒');L.cur=k;renderLab()}
+function labAdd(s,j){if(L.busy||L.b[s][j])return;L.b[s][j]=1;pour();obs(BAHAN[s][j][1]+' dimasukkan ke reaktor.');
+ if(L.b[s].every(Boolean)){const k=s?2:0;L.done[k]=1;obs('Semua bahan masuk. Campuran diaduk sampai merata.');toast('Tahap '+(k+1)+' selesai!');setTimeout(stir,300)}renderLab()}
+function labTemp(v){v=+v;const k=L.cur;if(k===1)L.t=v;else L.t2=v;thermo(v);$('#bubbles').classList.toggle('on',v>=55);setText('#tVal',v);
+ setText('#tMsg',k===1?(v<55?'Suhu rendah: reaksi lambat. Naikkan mendekati 60°C.':v<=65?'Zona reaksi (60°C), di bawah titik didih metanol (±65°C).':'Melewati titik didih metanol (±65°C): metanol menguap, berbahaya dan reaksi gagal.'):(v<100?'Belum cukup panas untuk menguapkan air. Naikkan sampai ±100°C.':'Cukup panas untuk pengeringan vakum (±100°C).'))}
+function labHeat(){if(L.busy||L.done[1])return;const t=L.t;
+ if(t<55)return toast('Suhu terlalu rendah! Naikkan mendekati 60°C.');if(t>65)return toast('Terlalu panas! Metanol menguap (titik didih ±65°C). Turunkan suhu.');
+ L.busy=1;$('#tSl').disabled=true;const bt=$('#heatBtn');bt.disabled=true;bt.textContent='🔥 Sedang memanaskan...';obs('Campuran dipanaskan sambil diaduk, reaksi dipertahankan 1 jam (simulasi dipercepat).');stir();thermo(25);
+ let cur=25,tm=0;const id=every(()=>{if(cur<t){cur=Math.min(t,cur+2);thermo(cur)}if(cur>=55)$('#bubbles').classList.add('on');tm++;setText('#timeTxt',tm+' / 60 menit');setStyle('#timeFill','width',tm/60*100+'%');
+  if(tm>=60){clearInterval(id);L.busy=0;L.heated=1;L.done[1]=1;toast('Pemanasan selesai! Reaksi 60°C berjalan 1 jam.');obs('Suhu stabil 60°C, gelembung muncul tanda reaksi berlangsung.');renderLab()}},100)}
+function labSep(){if(L.sep||L.busy)return;L.sep=1;L.busy=1;renderLab();stir();obs('Campuran didiamkan di corong pisah...');
+ later(()=>{L.sep=2;L.busy=0;obs('Terbentuk 2 fasa: biodiesel di atas, gliserol (cokelat) di bawah. Buka keran untuk membuang gliserol.');toast('2 fasa terbentuk!');renderLab()},3000)}
+function labDrain(){if(L.sep!==2||L.busy)return;L.sep=3;L.busy=1;renderLab();$('#funnel').classList.add('pouring');const sm=$('#stream');sm.style.background='#8a5a35';sm.style.height='46px';obs('Keran dibuka: gliserol mengalir keluar.');
+ later(()=>{sm.style.height='0';sm.style.background='';$('#funnel').classList.remove('pouring');L.busy=0;L.done[3]=1;toast('Gliserol dibuang! Biodiesel siap dicuci.');obs('Gliserol terbuang, tersisa biodiesel (gliserol pada pemisahan ini sudah habis).');renderLab()},2200)}
+function labWash(){if(L.busy||L.wash>=3)return;L.busy=1;L.washing=1;renderLab();stir();obs('Air hangat 50°C ditambahkan, diaduk perlahan. Fasa air dipisahkan setelah 2 fasa terbentuk.');
+ later(()=>{L.wash++;L.washing=0;L.busy=0;if(L.wash>=3){L.done[4]=1;toast('Pencucian selesai, pH 7!')}else toast('Pencucian ke-'+L.wash+' selesai (pH '+PH[L.wash]+')');renderLab()},2600)}
+function labDry(){if(L.busy||L.dried)return;if(L.t2<100)return toast('Naikkan suhu sampai ±100°C dulu.');
+ L.busy=1;$('#tSl').disabled=true;obs('Biodiesel dikeringkan dengan vakum pada ±100°C (30 menit, simulasi dipercepat).');let w=100;
+ const id=every(()=>{w=Math.max(0,w-2);setText('#waterPct',w+'%');const g=$('#gaugeFill');g.style.width=w+'%';g.style.background=w<=30?'linear-gradient(90deg,#efcf67,#d9a21a)':w<=60?'linear-gradient(90deg,#88aa76,#4f8a45)':'';
+  if(w<=0){clearInterval(id);L.busy=0;L.dried=1;L.done[5]=1;toast('Pengeringan selesai! Semua tahap selesai.');obs('Air menguap, biodiesel menjadi jernih.');renderLab()}},60)}
+on('#labSteps','click',e=>{const b=e.target.closest('.lab-step');if(b&&!b.disabled)labGo(+b.dataset.k)});
+on('#testReset','click',()=>{clrT();const sm=$('#stream');sm.style.height='0';sm.style.background='';$('#funnel').classList.remove('pouring');setStyle('#funnelLiquid','height','0');$('#pourBeaker').classList.remove('stir');L=L0();renderLab();obs('Simulasi diulang. Mulai dari Tahap 1.');toast('Uji Lab diulang.')});
+renderLab();
+
+// KUIS (sesuai slide)
+const questions=[
+{q:'Urutan yang benar dalam pembuatan biodiesel ini adalah?',opts:['Pencucian - Trans 1 - Pemisahan - Pengeringan','Trans 1 - Pemisahan gliserol - Trans 2 - Pemisahan gliserol - Pencucian - Pengeringan vakum','Pengeringan - Trans 2 - Pencucian'],a:1,why:'Setelah tiap reaksi, gliserol dipisahkan dulu. Pencucian dan pengeringan vakum di akhir.'},
+{q:'Mengapa dilakukan transesterifikasi dua tahap?',opts:['Agar lebih seru','Untuk mendapatkan rendemen biodiesel yang lebih banyak','Agar warna lebih kuning'],a:1,why:'Transesterifikasi dua tahap bertujuan mendapatkan rendemen biodiesel yang lebih banyak.'},
+{q:'Bagaimana pembagian katalis metoksida pada dua tahap?',opts:['50% dan 50%','80% di tahap 1 dan 20% di tahap 2','20% di tahap 1 dan 80% di tahap 2'],a:1,why:'Tahap 1 memakai 80% dari total metanol dan KOH, sisanya 20% dipakai pada tahap 2.'},
+{q:'Berapa suhu dan lama reaksi transesterifikasi per tahap?',opts:['60°C selama 1 jam','100°C selama 30 menit','25°C selama 5 menit'],a:0,why:'Reaksi dipertahankan pada suhu 60°C selama 1 jam.'},
+{q:'Bagaimana pencucian biodiesel dilakukan?',opts:['Air dingin, diaduk kencang, 1 kali','Air hangat 50°C, diaduk perlahan, 3 kali (30% dari volume minyak) sampai pH 7','Tanpa air, langsung dikeringkan'],a:1,why:'Pencucian memakai air hangat 50°C, pengadukan perlahan, 3 kali, volume 30% dari volume minyak, sampai pH 7.'}];
+let quizIndex=0,quizScore=0,quizAnswered=false;
+function renderQuiz(){const qq=questions[quizIndex];setText('#quizCounter',`0${quizIndex+1} / 0${questions.length}`);setStyle('#quizProgress','width',((quizIndex+1)/questions.length*100)+'%');setText('#quizQuestion',qq.q);setText('#quizFeedback','');const opts=$('#quizOptions');opts.innerHTML='';const nxt=$('#quizNext');nxt.disabled=true;nxt.textContent=quizIndex===questions.length-1?'Lihat hasil':'Lanjut →';quizAnswered=false;qq.opts.forEach((op,idx)=>{const b=document.createElement('button');b.className='quiz-option';b.innerHTML=`<span>${String.fromCharCode(65+idx)}</span>${op}`;b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;$$('.quiz-option').forEach((o,i)=>{o.disabled=true;if(i===qq.a)o.classList.add('correct')});if(idx===qq.a){quizScore++;setText('#quizFeedback','✓ Tepat! '+qq.why)}else{b.classList.add('wrong');setText('#quizFeedback','Belum tepat. '+qq.why)}nxt.disabled=false};opts.append(b)})}
+on('#quizNext','click',()=>{if(!quizAnswered)return;if(quizIndex<questions.length-1){quizIndex++;renderQuiz()}else{$('#quizContent').classList.add('hidden');$('#quizFinish').classList.remove('hidden');setText('#quizScoreText',`Skor kamu: ${quizScore} dari ${questions.length} · ${quizScore>=4?'Hebat!':'Terus belajar ya!'}`)}});
+on('#quizAgain','click',()=>{quizIndex=0;quizScore=0;quizAnswered=false;$('#quizContent').classList.remove('hidden');$('#quizFinish').classList.add('hidden');renderQuiz()}); renderQuiz();
+
+// MUSIK LATAR (Web Audio, tanpa file)
+(()=>{
+  let ctx,master,timer,step=0,nextT=0,playing=false;
+  const spb=60/92/2, f=n=>440*Math.pow(2,(n-69)/12);
+  const mel=[72,0,76,79,77,0,76,74,72,0,79,76,74,0,72,0,69,0,72,76,74,0,72,71,67,0,71,74,72,0,0,0];
+  const bass=[48,0,55,0,48,0,55,0,48,0,55,0,48,0,55,0,45,0,52,0,45,0,52,0,43,0,50,0,43,0,50,0];
+  function tone(n,t,d,type,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f(n);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+0.05)}
+  function tick(){while(nextT<ctx.currentTime+0.25){if(mel[step])tone(mel[step],nextT,spb*1.8,'triangle',0.25);if(bass[step])tone(bass[step],nextT,spb*1.9,'sine',0.3);nextT+=spb;step=(step+1)%mel.length}}
+  function toggle(){
+    if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=$('#musicVol').value/100*0.6;master.connect(ctx.destination)}
+    if(!playing){ctx.resume();nextT=ctx.currentTime+0.1;timer=setInterval(tick,60);playing=true}
+    else{clearInterval(timer);playing=false;ctx.suspend()}
+    setText('#musicBtn',playing?'🔊':'🎵');setText('#musicLabel',playing?'Memutar':'Musik');
+    toast(playing?'Musik dinyalakan 🎵':'Musik dimatikan');
+  }
+  on('#musicBtn','click',toggle);
+  on('#musicVol','input',e=>{if(master)master.gain.value=e.target.value/100*0.6});
+})();
+
+// LOGIN (logika dari project LabMaya)
+function enterApp(u){document.documentElement.classList.add('authed');setText('#navGreeting','👋 Halo, '+u+'!')}
+try{const s=sessionStorage.getItem('labUser');if(s)enterApp(s)}catch(e){}
+function doLogin(){const u=$('#username').value.trim(),p=$('#password').value.trim(),er=$('#loginError');
+ if(!u||!p){er.textContent='❌ Username dan password tidak boleh kosong!';er.classList.remove('hidden');er.style.animation='none';void er.offsetWidth;er.style.animation='shake .5s ease';return}
+ er.classList.add('hidden');try{sessionStorage.setItem('labUser',u)}catch(e){}enterApp(u);location.hash='home';route();window.scrollTo(0,0)}
+on('#loginBtn','click',doLogin);['#username','#password'].forEach(s=>on(s,'keydown',e=>{if(e.key==='Enter')doLogin()}));
+on('#logoutBtn','click',()=>{if(confirm('Apakah Anda yakin ingin keluar?')){try{sessionStorage.removeItem('labUser')}catch(e){}location.hash='home';location.reload()}});
+
+// HALAMAN: satu tahap per halaman
+const PAGES=[{l:'Beranda',s:['home']},{l:'Kenali Biodiesel',s:['pengertian','alat']},{l:'Persiapan APD',s:['k3']},{l:'Simulasi 7 Tahap',s:['simulasi']},{l:'Uji Lab',s:['uji']},{l:'Manfaat & Kuis',s:['manfaat','kuis']}];
+let curPage=0;
+const pageOf=id=>PAGES.findIndex(p=>p.s.includes(id));
+function showPage(i,targetId){
+  curPage=i;
+  PAGES.forEach((p,k)=>p.s.forEach((id,n)=>{const el=document.getElementById(id);el.classList.toggle('hidden',k!==i);el.classList.toggle('first-vis',k===i&&n===0);if(k===i){el.classList.remove('pg-in');void el.offsetWidth;el.classList.add('pg-in')}}));
+  $$('.nav-link').forEach(a=>a.classList.toggle('active',+a.dataset.pg===i));
+  $('#mainNav')?.classList.remove('open');
+  updatePager();
+  const t=targetId&&document.getElementById(targetId);
+  if(t&&PAGES[i].s.indexOf(targetId)>0)t.scrollIntoView();else window.scrollTo(0,0);
+}
+function updatePager(){
+  const i=curPage,last=PAGES.length-1,back=$('#pgBack'),next=$('#pgNext');
+  back.classList.toggle('hide',i===0);back.textContent=i>0?'← '+PAGES[i-1].l:'';
+  const locked=i===2&&equipped.size<5;
+  next.disabled=locked;
+  next.textContent=locked?`Lengkapi APD dulu (${equipped.size}/5) 🔒`:i===last?'Kembali ke Beranda ↺':'Lanjut: '+PAGES[i+1].l+' →';
+  $('#pgDots').innerHTML=PAGES.map((p,k)=>`<i class="${k===i?'on':k<i?'done':''}" title="${p.l}"></i>`).join('');
+}
+function unlockSim(){$('#simLock').style.display='none';$('#simWorkspace').classList.remove('is-locked')}
+function route(){const id=location.hash.slice(1),i=pageOf(id);if(equipped.size>=5)unlockSim();if(i>=3&&equipped.size<5){toast('Lengkapi APD dulu sebelum masuk lab 🔒');location.hash='k3';return}showPage(i<0?0:i,id)}
+window.addEventListener('hashchange',route);
+on('#pgBack','click',()=>{location.hash=PAGES[curPage-1].s[0]});
+on('#pgNext','click',()=>{if(curPage===2){$('#safetyComplete').click();return}if(curPage===PAGES.length-1){location.hash='home';return}location.hash=PAGES[curPage+1].s[0]});
+route();
+</script>
+</body>
+</html>
